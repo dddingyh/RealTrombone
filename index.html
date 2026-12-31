@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>翘翘长号</title>
+<meta name="claude:search" content="翘翘长号：手机体感长号音乐游戏，玩法类似长号冠军 Trombone Champ。抬起或放平手机控制音高，按住屏幕吹气，跟着谱面演奏欢乐颂、圣者进行曲、蓝色多瑙河、山魔王的宫殿等曲目。低多边形 3D 舞台，也支持触摸和鼠标。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#10242c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="menu">
+<canvas id="stage"></canvas>
+<canvas id="track"></canvas>
+
+<div id="hud">
+  <div id="scorebox"><b id="score">0</b><span id="combo"></span></div>
+  <div id="breath" aria-label="气息"><i></i><span>气息</span></div>
+  <button id="btnPause" class="btn small" aria-label="暂停">暂停</button>
+  <div id="progress"><i></i></div>
+</div>
+
+<main id="menu" class="screen">
+  <header><h1>翘翘长号</h1><p id="tagline">抬手机变高音，放平变低音，按住屏幕就吹</p></header>
+  <nav><button class="btn alt" id="btnPractice">调音室</button><button class="btn alt" id="btnSettings">设置</button></nav>
+  <div id="songs" role="listbox" aria-label="曲目"></div>
+</main>
+
+<section id="ready" class="screen">
+  <div class="card">
+    <h2 id="readyTitle"></h2>
+    <p id="readyHint"></p>
+    <div class="row"><button class="btn" id="btnGo">开始</button><button class="btn alt" id="btnDemo">看示范</button><button class="btn alt" data-back>返回</button></div>
+  </div>
+</section>
+
+<section id="practice" class="screen">
+  <div class="card slim">
+    <b id="tuner">–</b><span id="cents"></span>
+    <button class="btn small" id="btnCal">以此为中心</button>
+    <button class="btn small alt" data-settings>设置</button>
+    <button class="btn small alt" data-back>返回</button>
+  </div>
+</section>
+
+<section id="pause" class="screen dim">
+  <div class="card"><h2>中场休息</h2>
+    <div class="row"><button class="btn" id="btnResume">继续</button><button class="btn alt" id="btnRetry">重来</button><button class="btn alt" data-settings>设置</button><button class="btn alt" data-back>退出</button></div>
+    <p id="pauseHint"></p></div>
+</section>
+
+<section id="result" class="screen dim">
+  <div class="card wide">
+    <div id="grade">S</div>
+    <div class="detail"><h2 id="resTitle"></h2><p id="resLine"></p><dl id="resStats"></dl>
+    <div class="row"><button class="btn" id="btnAgain">再来一次</button><button class="btn alt" data-back>选曲</button></div></div>
+  </div>
+</section>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h2>设置</h2>
+    <fieldset id="optMode"><legend>音高控制</legend></fieldset>
+    <fieldset id="optLevel"><legend>难度</legend></fieldset>
+    <label>体感幅度 <output id="outRange"></output><input id="optRange" type="range" min="24" max="80" step="2"><small>覆盖全部音域要转动的角度。小 = 灵敏，大 = 稳</small></label>
+    <label class="check"><input id="optInvert" type="checkbox"> 反转方向（放平变高音）</label>
+    <fieldset id="optLabels"><legend>音符标注</legend></fieldset>
+    <label>伴奏音量 <output id="outMusic"></output><input id="optMusic" type="range" min="0" max="100" step="5"></label>
+    <label>谱面延迟 <output id="outOffset"></output><input id="optOffset" type="range" min="-150" max="300" step="10"><small>听到的伴奏比谱面晚（如蓝牙耳机），就往右调</small></label>
+    <button class="btn">好了</button>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
